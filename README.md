@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>"Every Story Has a Glitch."</strong><br>
+  <strong>"Every Story Has a Glitch"</strong><br>
   <em>FALLEN HORIZON 2026 · Game Development Track · Theme: Something Feels Off</em>
 </p>
 
@@ -21,8 +21,6 @@
   <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
 </p>
 
----
-
 ## 🔍 Overview
 
 **THE LAST ALIBI** is a noir 2D pixel-art detective mystery adventure set in an elite technology academy. It seamlessly blends classic top-down RPG exploration (built with **Phaser 3**) and modern web UI (built with **React 19**, **Tailwind CSS v4**, and **Framer Motion**), powered by live conversational AI via **Google Gemini** (`gemini-4-hydrogen`).
@@ -31,8 +29,6 @@ Investigate a crime where digital logs lie, memories glitch, and everyone holds 
 
 > [!NOTE]
 > **Deterministic Offline Fallback:** If no `GEMINI_API_KEY` is provided, or during network failure, the game automatically switches to an internal scripted deterministic deduction engine (`src/data/scriptedAI.ts`). The game remains 100% playable and completable offline!
-
----
 
 ## 📜 The Mystery Premise
 
@@ -43,8 +39,6 @@ On Friday at **5:47 PM**, the experimental neural AI prototype **NEXUS** vanishe
 - At 5:15 PM, an emergency breaker tripped; yet battery backups preserved camera power until Camera #3 was abruptly disconnected at 5:40 PM.
 - None of the suspects admit entering the laboratory during the crime window—yet their physical trails, deleted files, and badge timestamps tell a conflicting story.
 
----
-
 ## 👥 The Suspects Dossier
 
 | Suspect | Role | Location | Claimed Alibi (5:00–5:47 PM) | Motive & Hidden Truth |
@@ -53,8 +47,6 @@ On Friday at **5:47 PM**, the experimental neural AI prototype **NEXUS** vanishe
 | **Sarah Williams** | Ethics & Data Research Lead | **School Library** (Archive Desk) | Claims unbroken study at the library table from 4:55 PM to 5:50 PM. | Discovered NEXUS was scraping confidential student medical/counseling data; deleted audit file to protect Emma. |
 | **Ryan Cooper** | Laboratory Technician | **Security Control Room** | Claims he was trapped repairing Junction B after the 5:15 PM power spike killed CCTV. | Burdened by debt; took corporate bribe (alias *RC-09*) to extract the hardware core and staged the break-in. |
 | **Emma Carter** | Assistant Prototype Developer | **School Rooftop** (HVAC Area) | Claims she fled to the rooftop for air and never entered the lab after 5:00 PM. | Executed the 5:00 PM calibration, discovered NEXUS's rogue ingestion, and hid the software decryption key on the roof. |
-
----
 
 ## 🎮 Key Features & Gameplay Mechanics
 
@@ -99,8 +91,6 @@ On Friday at **5:47 PM**, the experimental neural AI prototype **NEXUS** vanishe
 - ❌ **Ending II: Case Unresolved (`FALSE_ACCUSATION`)** — Wrongly convict an innocent student based on circumstantial evidence.
 - 🌟 **Ending III: The Hidden Truth (`THE_HIDDEN_TRUTH`)** — 100% completion: uncover all 14 clues, all 4 contradictions, and all 3 memory fragments to expose both the physical hardware theft and the corporate espionage syndicate.
 
----
-
 ## 🗺️ Academy Map: Six Connected Locations
 
 ```
@@ -125,8 +115,6 @@ On Friday at **5:47 PM**, the experimental neural AI prototype **NEXUS** vanishe
 5. **Security Control Room (1F Basement):** CCTV consoles, breaker switch B, manual command audit logs.
 6. **School Rooftop (3F Access):** Pouring rain, HVAC ductwork, service water tank, black-market courier drop point.
 
----
-
 ## 🕹️ Controls Guide
 
 | Control | Keyboard / Mouse | Mobile / Touch Screen |
@@ -140,8 +128,6 @@ On Friday at **5:47 PM**, the experimental neural AI prototype **NEXUS** vanishe
 | **View Timeline** | `Click Timeline (T)` icon | Tap `Timeline` button |
 | **Memory Fragments** | `Click Memories (M)` icon | Tap `Memories` button |
 | **Settings / Audio** | `Click Gear` icon | Tap `Settings` button |
-
----
 
 ## 🛠️ Architecture & Tech Stack
 
@@ -179,8 +165,6 @@ flowchart TD
 - **Backend:** Node.js, Express 4, TypeScript via `tsx`.
 - **AI Integration:** `@google/genai` utilizing the `gemini-4-hydrogen` model with structured JSON Schema output (`responseMimeType: "application/json"`).
 
----
-
 ## 📡 API Reference
 
 ### `POST /api/interrogate`
@@ -211,8 +195,6 @@ Questions a suspect or presents evidence against their statements.
 }
 ```
 
----
-
 ### `POST /api/echo`
 Analyzes currently collected evidence without revealing unauthorized spoilers.
 
@@ -236,8 +218,6 @@ Analyzes currently collected evidence without revealing unauthorized spoilers.
   "source": "gemini"
 }
 ```
-
----
 
 ## 🚀 Getting Started
 
@@ -283,39 +263,6 @@ npm run dev
 ```
 
 Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## 📦 Building & Production Deployment
-
-### Option A: Unified Full-Stack Node Host (Render, Railway, Fly.io, Cloud Run)
-
-1. Build the production client bundle:
-   ```bash
-   npm run build
-   ```
-2. Start the unified production server:
-   ```bash
-   NODE_ENV=production npm start
-   ```
-   *Note: In production, Express automatically serves static assets from `dist/` while hosting `/api/*` routes on the same port.*
-
-### Option B: Split Frontend / Backend (Vercel + Render)
-
-- **Backend (Render / Railway):** Deploy the Express server (`server.ts`) with `GEMINI_API_KEY` configured in the hosting environment variables.
-- **Frontend (Vercel):** Build using `npm run build` with output directory set to `dist`. Add a `vercel.json` rewrite:
-  ```json
-  {
-    "rewrites": [
-      {
-        "source": "/api/:path*",
-        "destination": "https://your-backend.onrender.com/api/:path*"
-      }
-    ]
-  }
-  ```
-
----
 
 ## 📂 Project Directory Structure
 
@@ -369,8 +316,6 @@ LAST ALIBI/
         └── gameStore.ts              # Zustand state store with localStorage auto-save
 ```
 
----
-
 ## 🧪 Available Scripts
 
 | Script | Command | Purpose |
@@ -381,8 +326,6 @@ LAST ALIBI/
 | `npm run preview` | `vite preview` | Previews the compiled production build locally |
 | `npm run lint` | `tsc --noEmit` | Runs TypeScript type checking across the codebase |
 | `npm run clean` | `rm -rf dist server.js` | Cleans previous build artifacts |
-
----
 
 ## ❓ Frequently Asked Questions (FAQ)
 
@@ -403,8 +346,6 @@ Modern web browsers enforce strict audio autoplay policies. Sound will begin aut
 
 Yes! Open **Settings** on the HUD and enable the **"Virtual Touch D-Pad"**. You can navigate with the on-screen joystick and inspect objects using the dedicated touch button.
 </details>
-
----
 
 ## 📄 License
 
