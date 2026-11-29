@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #09080b;
+    color: #f5ead6;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  pointer-events: none;
+}
+
+@keyframes glitchFlicker {
+  0%, 92%, 100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  93% {
+    opacity: 0.72;
+    transform: translate3d(-1px, 0, 0);
+  }
+  95% {
+    opacity: 0.9;
+    transform: translate3d(1px, 0, 0);
+  }
+  97% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-lab-flicker {
+  animation: glitchFlicker 5.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lab-flicker {
+    animation: none;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #100e13;
+}
+::-webkit-scrollbar-thumb {
+  background: #362d38;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #991b1b;
+}

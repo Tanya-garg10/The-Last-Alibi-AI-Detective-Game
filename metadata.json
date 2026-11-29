@@ -1,0 +1,6 @@
+{
+  "name": "THE LAST ALIBI",
+  "description": "Every Story Has a Glitch. A 2D pixel-art detective mystery adventure featuring top-down school exploration, evidence deduction, AI-powered suspect interrogation, ECHO detective assistant, and memory fragments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
